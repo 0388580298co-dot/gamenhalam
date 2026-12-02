@@ -51,7 +51,8 @@
 <div class="metric"><small>BET</small><strong id="bet">20</strong></div>
 <div class="metric"><small>WIN</small><strong id="win">0</strong></div>
 </div>
-<div class="bet-row"><span>MỨC CƯỢC</span><button id="betDown">−</button><b id="betText">20 xu</b><button id="betUp">+</button></div>
+<div class="bet-row"><span>MỨC CƯỢC</span><button id="betDown">−</button><b id="betText">20 xu</b><button id="betUp">+</button><button id="dailyBtn" style="margin-left:8px;padding:4px 9px;width:auto;background:#6a5126">🎁 QUÀ NGÀY</button></div>
+<div class="bottom-info" style="margin-top:6px"><div class="metric"><small>BEST WIN</small><strong id="bestWin">0</strong></div><div class="metric"><small>TOTAL SPINS</small><strong id="spins">0</strong></div><div class="metric"><small>SESSION WIN</small><strong id="sessionWin">0</strong></div></div>
 <div class="controls">
 <button class="control-btn" id="soundBtn">♫ SOUND</button>
 <button class="control-btn" id="autoBtn">AUTO</button>
@@ -123,6 +124,11 @@ class GridEngine{
 const engine=new GridEngine(),$=id=>document.getElementById(id);
 let balance=CONFIG.initialBalance,bet=CONFIG.initialBet,win=0,mult=1,freeSpins=0,freeMode=false,busy=false,auto=false,turbo=false,soundOn=true,freeMultCarry=CONFIG.freeMultiplier;
 let audioCtx=null,topTimer=null;
+const SAVE_KEY='aztec_slot_save_v2';
+let stats={bestWin:0,spins:0,totalWon:0,lastDaily:'',dailyStreak:0};
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(Number.isFinite(s.balance))balance=Math.max(0,s.balance);if(Number.isFinite(s.bet))bet=Math.min(CONFIG.maxBet,Math.max(CONFIG.minBet,s.bet));if(s.stats)stats={...stats,...s.stats};if(typeof s.soundOn==='boolean')soundOn=s.soundOn;if(typeof s.turbo==='boolean')turbo=s.turbo}catch(e){}}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({balance,bet,stats,soundOn,turbo}))}catch(e){}}
+
 function fmt(n){return Math.floor(n).toLocaleString('vi-VN')}
 function audio(type){
  if(!soundOn)return;
@@ -136,6 +142,7 @@ function render(){
  $('reels').innerHTML=engine.grid.map((col,c)=>'<div class="reel-col">'+col.map((cell,r)=>'<div class="symbol '+engine.symbol(cell.id).kind+' '+(cell.frame==='silver'?'frame-silver':cell.frame==='gold'?'frame-gold':'')+'" data-c="'+c+'" data-r="'+r+'">'+cellHTML(cell)+'</div>').join('')+'</div>').join('');
  $('topTrack').innerHTML=engine.top.map(cell=>'<div class="top-cell">'+engine.symbol(cell.id).glyph+'</div>').join('');
  $('balance').textContent=fmt(balance);$('bet').textContent=fmt(bet);$('betText').textContent=fmt(bet)+' xu';$('win').textContent=fmt(win);
+ $('bestWin').textContent=fmt(stats.bestWin);$('spins').textContent=fmt(stats.spins);$('sessionWin').textContent=fmt(stats.totalWon);save();
  $('mult').textContent='×'+mult;$('modeLabel').textContent=freeMode?'FREE SPINS MULTIPLIER':'HỆ SỐ NHÂN';$('modeLabel').className=freeMode?'free-label':'';
  $('freeLabel').textContent=freeMode?'FREE '+freeSpins+' LEFT':'';
  $('spinBtn').disabled=busy||(!freeMode&&balance<bet);$('betDown').disabled=busy||freeMode;$('betUp').disabled=busy||freeMode;
@@ -177,13 +184,7 @@ async function resolveCascades(){
   document.querySelectorAll('.symbol').forEach(el=>{const k=el.dataset.c+','+el.dataset.r;if(used.has(k))el.classList.add('winner')});
   burstWinners();await delay(CONFIG.tumbleDelay);
   // Keep special framed winners, then clear the other winning symbols.
-  const oldGrid=engine.grid.map(col=>col.map(x=>({...x})));
-  engine.upgradeFrames(wins);
-  const keepByCol=Array.from({length:CONFIG.cols},()=>[]);
-  for(const k of used){const [c,r]=k.split(',').map(Number);if(oldGrid[c][r].frame)keepByCol[c].push(engine.grid[c][r])}
   engine.tumble(wins);
-  // Framed winning symbols upgrade and remain in the reel instead of being removed.
-  for(let c=0;c<CONFIG.cols;c++){const keep=keepByCol[c];if(keep.length)engine.grid[c].splice(0,keep.length,...keep)}
   mult+=freeMode?CONFIG.freeStep:CONFIG.baseStep;render();await delay(CONFIG.spinDelay);
  }
  return spinWin;
@@ -197,6 +198,7 @@ async function play(){
  // Scatter trigger is checked on the initial spin layout.
  if(engine.countScatters()>=CONFIG.freeTrigger&&!freeMode){freeMode=true;freeSpins=CONFIG.freeSpinsAward;mult=CONFIG.freeMultiplier;freeMultCarry=mult;audio('free');showNotice('🔺 4 SCATTER! KÍCH HOẠT 10 FREE SPINS!');render();await delay(900)}
  const gained=await resolveCascades();
+ stats.totalWon+=gained;stats.bestWin=Math.max(stats.bestWin,gained);save();
  if(freeMode){freeMultCarry=mult;if(freeSpins<=0){freeMode=false;mult=CONFIG.baseMultiplier;showNotice('HẾT FREE SPINS · TỔNG THẮNG '+fmt(win)+' XU');freeMultCarry=CONFIG.freeMultiplier}}
  else mult=CONFIG.baseMultiplier;
  busy=false;render();if(gained>=bet*15)showBigWin(gained);
@@ -206,12 +208,14 @@ function init(){engine.create();render();topTimer=setInterval(topScroll,1450)}
 $('spinBtn').addEventListener('click',play);
 $('betDown').onclick=()=>{bet=Math.max(CONFIG.minBet,bet-CONFIG.betStep);render()};
 $('betUp').onclick=()=>{bet=Math.min(CONFIG.maxBet,bet+CONFIG.betStep);render()};
+$('dailyBtn').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(stats.lastDaily===today){showNotice('🎁 Bạn đã nhận quà hôm nay. Hẹn gặp lại ngày mai!');return}const reward=500+Math.min(stats.dailyStreak,6)*100;balance+=reward;stats.dailyStreak=stats.lastDaily===new Date(Date.now()-86400000).toISOString().slice(0,10)?stats.dailyStreak+1:1;stats.lastDaily=today;showNotice('🎁 QUÀ ĐĂNG NHẬP: +'+fmt(reward)+' XU ẢO!');audio('win');render()};
 $('autoBtn').onclick=()=>{auto=!auto;render();if(auto&&!busy)play()};
-$('turboBtn').onclick=()=>{turbo=!turbo;render()};
-$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ SOUND':'♪ MUTED'};
+$('turboBtn').onclick=()=>{turbo=!turbo;render();save()};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ SOUND':'♪ MUTED';save()};
 $('helpBtn').onclick=()=>{showNotice('PAYTABLE: A/K/Q/J/10 x2–4 · MẶT NẠ x7–12 · WILD thay thế · 4 SCATTER = 10 FREE SPINS')};
 $('modalClose').onclick=()=>$('modal').classList.remove('show');
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)auto=false});
-init();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){auto=false;render()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!busy&&!$('modal').classList.contains('show')){e.preventDefault();play()}if(e.key==='Escape')$('modal').classList.remove('show')});
+loadSave();init();
 </script></body></html>
