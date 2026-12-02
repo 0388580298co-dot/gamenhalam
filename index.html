@@ -36,6 +36,49 @@
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#000b;z-index:30;padding:20px}.modal.show{display:grid}.modal-card{width:min(420px,95vw);padding:24px;text-align:center;background:linear-gradient(145deg,#39533b,#18281f);border:4px ridge #e0b65b;border-radius:18px;box-shadow:0 0 40px #ffce5b66}.modal-card h2{color:#ffe18a;font-size:30px;margin:0 0 8px;text-shadow:0 3px #58330f}.modal-card strong{display:block;color:#fff1ae;font:bold 32px Arial;margin:12px}.modal-card button{padding:10px 22px;border:2px solid #e7c46d;border-radius:10px;background:#77502a;color:#fff0bc;font-weight:bold}
 @media(max-width:430px){.game{padding:6px}.temple{padding:5px}.temple-inner{padding:5px}.reels{gap:2px;padding:3px}.reel-col{gap:2px}.symbol{border-width:1px}.top-track{gap:2px;margin-bottom:5px}.controls{gap:4px;padding:7px 3px}.control-btn{font-size:9px;min-height:39px}.metric{padding:6px 2px}.brand{padding-top:3px}}
 @media(min-width:650px){.game{padding-top:18px}.symbol{aspect-ratio:.9}.reels{gap:6px}.reel-col{gap:6px}}
+
+/* DESKTOP LAYOUT: wide casino cabinet + dedicated control panel */
+@media (min-width: 900px){
+ body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#527b4c 0,#234c3a 38%,#0c1c17 100%);background-attachment:fixed}
+ .game{width:min( calc(100vw - 56px), 1320px);min-height:100vh;margin:0 auto;padding:22px 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"brand brand" "temple metrics" "temple bet" "temple controls" "temple help";column-gap:22px;row-gap:12px;align-content:center}
+ .brand{grid-area:brand;padding:0 0 8px}
+ .brand h1{font-size:48px;letter-spacing:4px}
+ .brand .eyebrow{font-size:12px}
+ .temple{grid-area:temple;align-self:center;padding:15px;border-width:7px;border-radius:24px}
+ .temple-inner{padding:14px;border-radius:15px}
+ .mult-wrap{max-width:620px;margin-bottom:14px;padding:10px 20px}
+ .mult{font-size:36px}
+ .top-track{height:68px;max-width:660px;margin:0 auto 12px;gap:8px;padding:6px}
+ .top-cell{font-size:38px}
+ .reels{max-width:100%;gap:7px;padding:8px;border-width:4px}
+ .reel-col{gap:7px}
+ .symbol{aspect-ratio:1.02;font-size:clamp(30px,3.3vw,48px);border-width:2px;border-radius:9px}
+ .symbol .name{font-size:10px;margin-top:5px}
+ .notice{font-size:15px;min-height:40px;padding:12px 4px}
+ .bottom-info{grid-area:metrics;grid-template-columns:1fr;gap:8px;align-self:end;margin:0}
+ .metric{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;min-height:58px}
+ .metric small{font-size:11px}
+ .metric strong{font-size:23px}
+ .bet-row{grid-area:bet;justify-content:space-between;margin:0;padding:12px 14px;background:linear-gradient(#263d30,#14251c);border:1px solid #a98242;border-radius:12px;font-size:14px}
+ .bet-row button{width:34px;height:32px;font-size:18px}
+ #dailyBtn{margin-left:0!important;padding:7px 10px!important}
+ .controls{grid-area:controls;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:10px;margin:0;padding:14px;border-radius:16px;align-self:start}
+ .control-btn{min-height:52px;font-size:12px}
+ .spin-btn{grid-column:1/-1;grid-row:2;width:104px;height:104px;font-size:54px}
+ #turboBtn{grid-column:1;grid-row:3}
+ #helpBtn{grid-column:2;grid-row:3}
+ .help{grid-area:help;align-self:start;margin:0;padding:12px;color:#d8d9b3;font-size:12px;line-height:1.8;background:#13251dcc;border:1px solid #92713b;border-radius:12px}
+}
+@media (min-width:900px) and (max-width:1100px){
+ .game{grid-template-columns:minmax(0,1fr) 245px;column-gap:14px;padding-left:14px;padding-right:14px}
+ .symbol{font-size:30px}
+ .symbol .name{font-size:8px}
+ .temple-inner{padding:8px}
+}
+@media (min-width:1400px){
+ .game{width:min(calc(100vw - 100px),1420px);grid-template-columns:minmax(0,1fr) 320px;column-gap:28px}
+ .symbol{font-size:50px}
+}
 </style></head>
 <body><div class="jungle"></div><canvas id="fx"></canvas>
 <main class="game">
