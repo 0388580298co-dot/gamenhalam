@@ -105,10 +105,21 @@ class GridEngine{
  tumble(wins){
   const remove=this.winningCells(wins);
   for(let c=0;c<CONFIG.cols;c++){
-   const survivors=this.grid[c].filter((_,r)=>!remove.has(c+','+r));
-   const missing=CONFIG.rows-survivors.length;
-   const fresh=Array.from({length:missing},()=>this.randomCell(c));
-   this.grid[c]=[...fresh,...survivors];
+   const pinned=new Map(),survivors=[];
+   for(let r=0;r<CONFIG.rows;r++){
+    const cell=this.grid[c][r],key=c+','+r;
+    if(remove.has(key)&&cell.frame){
+     if(cell.frame==='silver'){const pool=CONFIG.symbols.filter(s=>s.kind==='high'||s.kind==='low');cell.id=pool[Math.floor(Math.random()*pool.length)].id;cell.frame='gold'}
+     else if(cell.frame==='gold'){cell.id='wild';cell.frame=''}
+     pinned.set(r,cell);
+    }else if(!remove.has(key))survivors.push(cell);
+   }
+   const next=Array(CONFIG.rows);for(const [r,cell] of pinned)next[r]=cell;
+   const open=[];for(let r=0;r<CONFIG.rows;r++)if(!next[r])open.push(r);
+   const freshCount=Math.max(0,open.length-survivors.length);
+   const fill=[...Array.from({length:freshCount},()=>this.randomCell(c)),...survivors];
+   open.forEach((r,i)=>next[r]=fill[i]);
+   this.grid[c]=next;
   }
  }
  upgradeFrames(wins){
@@ -190,8 +201,8 @@ async function resolveCascades(){
  return spinWin;
 }
 async function play(){
- if(busy)return;if(!freeMode&&balance<bet){showNotice('Không đủ xu để quay. Hãy giảm cược.');return}
- busy=true;win=0;if(!freeMode){balance-=bet;mult=CONFIG.baseMultiplier}else{freeSpins--;mult=freeMultCarry}
+ if(busy)return;if(!freeMode&&balance<bet){showNotice('Không đủ xu để quay. Hãy giảm cược hoặc nhận quà ngày.');return}
+ busy=true;win=0;stats.spins++;if(!freeMode){balance-=bet;mult=CONFIG.baseMultiplier}else{freeSpins--;mult=freeMultCarry}
  showNotice('Đền thờ đang rung chuyển...');audio('spin');render();
  // Refill a fresh board each paid/free spin.
  engine.create();render();await delay(turbo?100:CONFIG.spinDelay);
@@ -206,8 +217,8 @@ async function play(){
 }
 function init(){engine.create();render();topTimer=setInterval(topScroll,1450)}
 $('spinBtn').addEventListener('click',play);
-$('betDown').onclick=()=>{bet=Math.max(CONFIG.minBet,bet-CONFIG.betStep);render()};
-$('betUp').onclick=()=>{bet=Math.min(CONFIG.maxBet,bet+CONFIG.betStep);render()};
+$('betDown').onclick=()=>{bet=Math.max(CONFIG.minBet,bet-CONFIG.betStep);render();save()};
+$('betUp').onclick=()=>{bet=Math.min(CONFIG.maxBet,bet+CONFIG.betStep);render();save()};
 $('dailyBtn').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(stats.lastDaily===today){showNotice('🎁 Bạn đã nhận quà hôm nay. Hẹn gặp lại ngày mai!');return}const reward=500+Math.min(stats.dailyStreak,6)*100;balance+=reward;stats.dailyStreak=stats.lastDaily===new Date(Date.now()-86400000).toISOString().slice(0,10)?stats.dailyStreak+1:1;stats.lastDaily=today;showNotice('🎁 QUÀ ĐĂNG NHẬP: +'+fmt(reward)+' XU ẢO!');audio('win');render()};
 $('autoBtn').onclick=()=>{auto=!auto;render();if(auto&&!busy)play()};
 $('turboBtn').onclick=()=>{turbo=!turbo;render();save()};
