@@ -1,59 +1,216 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b1c0c"><title>Miền Tây Hoang Dã - Slot Game</title>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10251d"><title>Treasures of Aztec – Slot Adventure</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{--wood:#542b16;--wood2:#8c4c24;--gold:#ffd66b;--cream:#f5dba4;--blue:#73c7d8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff4d7;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(#6db7c3 0 28%,#d4ad69 48%,#6d4928 72%,#182b2c 100%);display:flex;justify-content:center;padding:10px}
-.game{width:min(100%,540px);min-height:calc(100vh - 20px);position:relative;padding:8px 10px 14px;background:linear-gradient(180deg,#75401fdd,#321b13ee 76%,#172729ee);border:5px solid #c18a3f;border-radius:25px;box-shadow:0 0 0 3px #4a2513,0 15px 50px #1c120caa;overflow:hidden}
-.game:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 13px);pointer-events:none}
-.top{height:105px;position:relative;margin:-8px -10px 8px;padding:15px 18px 25px;text-align:center;background:linear-gradient(180deg,#9a5b2c,#552a16);border-bottom:7px solid #d4a34e;border-radius:0 0 48% 48% / 0 0 32% 32%;box-shadow:inset 0 -5px 0 #3b1b10,0 5px 10px #24130c88}
-.top h1{font-size:clamp(25px,7vw,38px);margin:0;color:#ffe29a;text-shadow:2px 3px #4a2110,0 0 12px #ffc85b;letter-spacing:2px}.top small{font-weight:bold;color:#f4c875;letter-spacing:2px}
-.multipliers{display:flex;align-items:center;justify-content:space-around;margin:0 4px 9px;padding:8px 6px;background:linear-gradient(#4c2817,#26140e);border:3px solid #b77b35;border-radius:15px;box-shadow:inset 0 2px #e8b75e}.multipliers span{font-weight:bold;color:#e6ba67;font-size:clamp(15px,4vw,22px);text-shadow:1px 2px #140b06}.multipliers b{font-size:clamp(24px,6vw,34px);color:#fff0bd}
-.label{text-align:center;color:#6b2d17;font-weight:bold;font-size:clamp(13px,3.5vw,18px);text-shadow:0 1px #f5d69b;margin:2px 0 7px}
-.machine{padding:8px;background:linear-gradient(135deg,#d39b42,#70401f 18%,#472515 50%,#b47731);border:4px ridge #f1c66b;border-radius:17px;box-shadow:0 7px 15px #170d08aa;position:relative}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:linear-gradient(#c58a36,#593018);padding:5px;border:2px solid #f4ce77;border-radius:9px}
-.cell{aspect-ratio:.83;min-width:0;display:grid;place-items:center;background:linear-gradient(145deg,#f7df9b,#bd8b4e 55%,#80502d);border:2px solid #60351d;border-radius:7px;box-shadow:inset 0 2px 5px #fff9,inset 0 -4px 6px #45210e55;color:#482613;font-size:clamp(28px,8vw,47px);text-shadow:0 2px #fff5;transition:transform .12s}.cell.win{animation:glow .65s ease-in-out infinite alternate;background:linear-gradient(#fff3ad,#ffcf46);border-color:#fff0a2}@keyframes glow{to{transform:scale(.94);filter:brightness(1.3);box-shadow:0 0 18px #ffed78}}
-.buy{display:block;margin:9px 0 8px auto;padding:9px 15px;color:#ffe6a0;font-weight:bold;font-family:inherit;font-size:17px;background:linear-gradient(#9a602e,#542a15);border:3px ridge #e6b75e;border-radius:8px;text-shadow:1px 2px #321408;box-shadow:0 3px #28130b;cursor:pointer}
-.status{min-height:42px;margin:6px 0;padding:9px 8px;text-align:center;color:#fff0bd;font-size:clamp(14px,3.6vw,18px);font-weight:bold;background:linear-gradient(90deg,#432313,#79502b,#432313);border:2px solid #bd8b46;border-radius:8px}
-.balances{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}.stat{padding:7px 2px;text-align:center;background:linear-gradient(#8c6338,#4b321e);border:1px solid #c3954c;border-radius:9px;color:#8de6ed;font: bold clamp(15px,4vw,21px) Arial}.stat small{display:block;color:#ffe2a0;font: bold 11px Georgia;margin-bottom:3px}
-.controls{display:grid;grid-template-columns:1fr 1.1fr 1.6fr 1.1fr 1fr;align-items:center;gap:5px;margin-top:8px;padding:8px 4px;background:linear-gradient(#1e3836,#101f21);border:2px solid #a77b3c;border-radius:17px}
-.ctrl{height:49px;border:2px solid #b78c3e;border-radius:50%;background:linear-gradient(#9b702e,#4a2a15);color:#ffe08a;font-size:23px;font-weight:bold;cursor:pointer;box-shadow:0 3px #160d08}.ctrl:disabled{opacity:.4}.spin{height:76px;width:76px;justify-self:center;border:4px ridge #e7b858;border-radius:50%;background:radial-gradient(circle at 35% 25%,#dca14b,#6e391b 65%,#31180d);font-size:40px;color:#ffdc83;text-shadow:0 2px #3a1808;box-shadow:0 5px #170d08;cursor:pointer}.ctrl:active,.spin:active,.buy:active{transform:translateY(2px);box-shadow:none}
-.betline{display:flex;justify-content:center;align-items:center;gap:10px;margin:7px 0;color:#ffe6ac;font:bold 15px Arial}.betline button{background:#55301a;color:#ffe6ac;border:1px solid #c59649;border-radius:7px;padding:5px 12px}
-.rules{font:12px Arial;color:#f4d7a0;text-align:center;margin:9px 0 0}.foot{font:10px Arial;color:#e4c99b;text-align:center;margin-top:7px}
-@media(max-width:380px){.game{padding-left:6px;padding-right:6px}.top{height:92px}.cell{font-size:27px}.spin{width:65px;height:65px;font-size:34px}.ctrl{height:42px;font-size:19px}.controls{gap:3px}}
-</style></head><body><main class="game">
-<header class="top"><small>✦ WILD WEST SLOT ✦</small><h1>MIỀN TÂY HOANG DÃ</h1><small>LUCKY GOLD · 5 REELS</small></header>
-<div class="multipliers"><span>5|2</span><span style="color:#d95d38">×1024</span><b>×1</b><span>×2</span><span>×4</span></div>
-<div class="label">✦ VÙNG ĐẤT VÀNG · 3.600 ĐƯỜNG ✦</div>
-<section class="machine"><div class="grid" id="grid" aria-label="Máy quay 5 cột 3 hàng"></div></section>
-<button class="buy" id="buy">TÍNH NĂNG MUA ✦</button>
-<div class="status" id="status" aria-live="polite">Chạm nút quay để thử vận may!</div>
-<div class="balances"><div class="stat"><small>🪙 SỐ DƯ</small><span id="balance">1.000</span></div><div class="stat"><small>💰 CƯỢC</small><span id="betValue">10</span></div><div class="stat"><small>🏆 THẮNG</small><span id="win">0</span></div></div>
-<div class="betline"><span>MỨC CƯỢC</span><button id="minus">−</button><b id="betText">10 xu</b><button id="plus">+</button></div>
-<div class="controls"><button class="ctrl" id="sound" title="Âm thanh">♪</button><button class="ctrl" id="auto" title="Quay tự động">AUTO</button><button class="spin" id="spin" title="Quay">⟳</button><button class="ctrl" id="max" title="Cược tối đa">MAX</button><button class="ctrl" id="reset" title="Chơi lại">↻</button></div>
-<div class="rules">3 biểu tượng giống nhau trên một hàng: x5 · 4 biểu tượng: x12 · 5 biểu tượng: x30<br>⭐ Wild thay thế biểu tượng thường · 🪙 Bonus: nhận thưởng xu ảo</div>
-<div class="foot">Trò chơi mô phỏng giải trí bằng xu ảo. Không nạp tiền, không đổi thưởng, không rút tiền thật.</div>
+:root{--gold:#ffd36a;--gold2:#a96b22;--stone:#263d32;--deep:#0b1715}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff2c7;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 15%,#517b50 0,#1c4739 38%,#10241f 78%,#091310 100%);overflow-x:hidden}
+.jungle{position:fixed;inset:0;pointer-events:none;opacity:.2;background:radial-gradient(ellipse at 5% 10%,#9fca58 0 3%,transparent 20%),radial-gradient(ellipse at 95% 18%,#86a947 0 4%,transparent 22%),radial-gradient(ellipse at 10% 85%,#b6a04e 0 4%,transparent 22%),radial-gradient(ellipse at 90% 80%,#91b75a 0 4%,transparent 24%)}
+.game{position:relative;width:min(100%,760px);margin:auto;padding:10px 12px 22px;min-height:100vh}
+.brand{text-align:center;padding:8px 4px 10px;text-shadow:0 3px 5px #000}.brand .eyebrow{font:700 11px Arial;letter-spacing:4px;color:#d9c27c}.brand h1{margin:2px 0;font-size:clamp(27px,6vw,46px);font-weight:900;letter-spacing:2px;color:#ffdf86;text-shadow:0 2px #75431a,0 5px #28170b,0 0 18px #f5b940}.brand p{margin:0;color:#d8d3a0;font:11px Arial;letter-spacing:2px}
+.temple{padding:9px;background:linear-gradient(135deg,#b18a45,#415b3d 12%,#263b31 45%,#9d7534 86%,#e0b65b);border:5px ridge #d5ad5b;border-radius:20px;box-shadow:0 0 0 3px #302716,0 15px 35px #0009,inset 0 0 18px #101b13}
+.temple-inner{padding:9px;background:linear-gradient(145deg,#162820,#304b37 50%,#14241d);border:2px solid #a77a39;border-radius:12px;box-shadow:inset 0 0 25px #000b}
+.mult-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 9px;max-width:500px;padding:8px 14px;border:2px solid #c79b4d;border-radius:10px;background:linear-gradient(#4c4428,#171e17);box-shadow:inset 0 2px #fff3,0 3px #0b100c}
+.mult-wrap span{font:700 11px Arial;color:#d8c78c;letter-spacing:1px}.mult{font-size:30px;font-weight:bold;color:#ffe18b;text-shadow:0 2px #643c16}.free-label{color:#8ff3d3!important}
+.top-track{height:clamp(44px,9vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 5px 8px;padding:5px;background:linear-gradient(#71512b,#342619);border:3px ridge #d3a44e;border-radius:9px;overflow:hidden}
+.top-cell{display:grid;place-items:center;background:linear-gradient(145deg,#e2c27b,#80643c);border:2px solid #553b21;border-radius:6px;font-size:clamp(22px,5vw,35px);transition:transform .25s}
+.reels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:5px;background:linear-gradient(120deg,#bd9047,#65421e,#d6ae5e);border:3px ridge #e0bd6b;border-radius:9px;box-shadow:inset 0 0 10px #1b1007}
+.reel-col{display:grid;grid-template-rows:repeat(5,1fr);gap:4px;min-width:0}
+.symbol{position:relative;aspect-ratio:.78;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #80623c;border-radius:6px;background:linear-gradient(145deg,#e1d3a3,#9d966d 55%,#625d43);box-shadow:inset 0 2px 5px #fff8,inset 0 -4px 7px #211b0d66,0 2px 2px #0008;font-size:clamp(18px,4.5vw,34px);line-height:1;overflow:hidden;user-select:none}
+.symbol .glyph{filter:drop-shadow(0 2px 1px #392817);z-index:1}.symbol .name{font:700 clamp(6px,1.2vw,9px) Arial;letter-spacing:.5px;color:#382a18;margin-top:3px;z-index:1}
+.symbol.high{background:radial-gradient(circle,#ffeab2,#c99b4c 62%,#6e4826);border-color:#f4d37b}.symbol.low{background:linear-gradient(145deg,#d7d1a9,#8b9179,#4c614f);color:#20392f}
+.symbol.wild{background:radial-gradient(circle,#fff2a8,#d99c2e 60%,#754016);border:2px solid #ffec92}
+.symbol.scatter{background:radial-gradient(circle,#e6f6a0,#71a95c 50%,#274a32);border-color:#c7ed91}
+.symbol.frame-silver{outline:3px solid #dce4e6;outline-offset:-4px;box-shadow:inset 0 0 12px #fff,0 0 7px #dce4e6}
+.symbol.frame-gold{outline:3px solid #ffdb55;outline-offset:-4px;box-shadow:inset 0 0 13px #ffdb55,0 0 10px #ffc52e}
+.symbol.winner{animation:pop .38s ease forwards;z-index:3}@keyframes pop{50%{transform:scale(1.16);filter:brightness(2)}100%{transform:scale(.1);opacity:0}}
+.bottom-info{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}.metric{padding:8px 4px;text-align:center;background:linear-gradient(#635034,#29271b);border:1px solid #b18b48;border-radius:8px;box-shadow:inset 0 1px #fff3}.metric small{display:block;color:#e4ca85;font:700 9px Arial;letter-spacing:1px}.metric strong{font:700 clamp(14px,3.4vw,21px) Arial;color:#8fe3df}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;align-items:center;gap:7px;margin-top:10px;padding:9px 7px;background:linear-gradient(#213a30,#101d19);border:2px solid #b18b48;border-radius:15px;box-shadow:0 5px #090f0c}
+.control-btn{min-width:0;min-height:43px;padding:5px 3px;border-radius:50px;border:2px solid #b68a3d;background:linear-gradient(#94703a,#45321b);color:#ffe39a;font:700 11px Arial;box-shadow:0 3px #100e09;cursor:pointer}.control-btn:disabled{opacity:.4}.spin-btn{width:clamp(62px,15vw,92px);height:clamp(62px,15vw,92px);justify-self:center;border:5px ridge #e3bb64;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f0ca70,#805323 64%,#302013);color:#ffebad;font-size:clamp(30px,7vw,46px);text-shadow:0 3px #3c200d;box-shadow:0 5px #0b0b08,0 0 15px #e5b34c55;cursor:pointer}
+.bet-row{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 2px;font:700 12px Arial;color:#f7d78e}.bet-row button{width:27px;height:25px;border:1px solid #d5ad5b;border-radius:6px;background:#4c3a20;color:#fff0b5;font-weight:bold}
+.notice{text-align:center;min-height:30px;padding:7px 4px;color:#ffedb0;font:bold 13px Arial;text-shadow:0 2px #172116}
+.help{text-align:center;color:#c7d4ae;font:10px Arial;line-height:1.5;margin:8px 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:#000b;z-index:30;padding:20px}.modal.show{display:grid}.modal-card{width:min(420px,95vw);padding:24px;text-align:center;background:linear-gradient(145deg,#39533b,#18281f);border:4px ridge #e0b65b;border-radius:18px;box-shadow:0 0 40px #ffce5b66}.modal-card h2{color:#ffe18a;font-size:30px;margin:0 0 8px;text-shadow:0 3px #58330f}.modal-card strong{display:block;color:#fff1ae;font:bold 32px Arial;margin:12px}.modal-card button{padding:10px 22px;border:2px solid #e7c46d;border-radius:10px;background:#77502a;color:#fff0bc;font-weight:bold}
+@media(max-width:430px){.game{padding:6px}.temple{padding:5px}.temple-inner{padding:5px}.reels{gap:2px;padding:3px}.reel-col{gap:2px}.symbol{border-width:1px}.top-track{gap:2px;margin-bottom:5px}.controls{gap:4px;padding:7px 3px}.control-btn{font-size:9px;min-height:39px}.metric{padding:6px 2px}.brand{padding-top:3px}}
+@media(min-width:650px){.game{padding-top:18px}.symbol{aspect-ratio:.9}.reels{gap:6px}.reel-col{gap:6px}}
+</style></head>
+<body><div class="jungle"></div><canvas id="fx"></canvas>
+<main class="game">
+<header class="brand"><div class="eyebrow">✦ ANCIENT TEMPLE OF THE JUNGLE ✦</div><h1>TREASURES OF AZTEC</h1><p>THE LOST GOLD · CASCADE WAYS</p></header>
+<section class="temple"><div class="temple-inner">
+<div class="mult-wrap"><span id="modeLabel">HỆ SỐ NHÂN</span><b class="mult" id="mult">×1</b><span id="freeLabel"></span></div>
+<div class="top-track" id="topTrack" aria-label="Hàng biểu tượng phụ"></div>
+<div class="reels" id="reels" aria-label="Lưới quay 6 cột 5 hàng"></div>
+<div class="notice" id="notice" aria-live="polite">Khám phá kho báu cổ đại — nhấn QUAY để bắt đầu!</div>
+</div></section>
+<div class="bottom-info">
+<div class="metric"><small>BALANCE</small><strong id="balance">10,000</strong></div>
+<div class="metric"><small>BET</small><strong id="bet">20</strong></div>
+<div class="metric"><small>WIN</small><strong id="win">0</strong></div>
+</div>
+<div class="bet-row"><span>MỨC CƯỢC</span><button id="betDown">−</button><b id="betText">20 xu</b><button id="betUp">+</button></div>
+<div class="controls">
+<button class="control-btn" id="soundBtn">♫ SOUND</button>
+<button class="control-btn" id="autoBtn">AUTO</button>
+<button class="spin-btn" id="spinBtn" aria-label="Quay">⟳</button>
+<button class="control-btn" id="turboBtn">TURBO OFF</button>
+<button class="control-btn" id="helpBtn">PAYTABLE</button>
+</div>
+<p class="help">3+ biểu tượng giống nhau ở các cột liên tiếp từ trái sang phải sẽ thắng. Wild thay thế biểu tượng thường. 4 Scatter kích hoạt 10 Free Spins.</p>
 </main>
+<div class="modal" id="modal"><div class="modal-card"><h2 id="modalTitle">BIG WIN!</h2><p id="modalText">Kho báu đã thuộc về bạn</p><strong id="modalAmount">0</strong><button id="modalClose">TIẾP TỤC</button></div></div>
 <script>
-const icons=['🤠','🎩','🥃','⭐','🃏','🔔','🪙','💎'];
-const weights=[13,15,15,14,14,12,10,7];
-const grid=document.getElementById('grid');
-const $=id=>document.getElementById(id);
-let balance=1000,bet=10,lastWin=0,busy=false,auto=false,soundOn=true,autoCount=0;
-const fmt=n=>n.toLocaleString('vi-VN');
-function pick(){let n=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<icons.length;i++){n-=weights[i];if(n<0)return icons[i]}return icons[0]}
-function makeGrid(){grid.innerHTML='';for(let i=0;i<15;i++){let d=document.createElement('div');d.className='cell';d.id='c'+i;d.textContent=icons[i%icons.length];grid.appendChild(d)}}
-function paint(a){a.forEach((v,i)=>$('c'+i).textContent=v)}
-function update(){ $('balance').textContent=fmt(balance);$('betValue').textContent=fmt(bet);$('betText').textContent=fmt(bet)+' xu';$('win').textContent=fmt(lastWin);$('spin').disabled=busy||balance<bet;$('auto').disabled=busy&& !auto;$('minus').disabled=busy;$('plus').disabled=busy;$('max').disabled=busy}
-function payout(a){let total=0,lines=0;for(let row=0;row<3;row++){let line=a.slice(row*5,row*5+5),first=line.find(x=>x!=='⭐')||'⭐',count=0;for(const x of line){if(x===first||x==='⭐')count++;else break}if(count>=3){let mult=count===5?30:count===4?12:5;total+=bet*mult;lines++;for(let c=0;c<count;c++)$('c'+(row*5+c)).classList.add('win')}}return {total,lines}}
-function tone(win){if(!soundOn)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=win?740:190;g.gain.value=.07;o.start();o.stop(c.currentTime+.18);o.onended=()=>c.close()}catch(e){}}
-function spin(){if(busy||balance<bet){$('status').textContent='Không đủ xu! Hãy chơi lại hoặc giảm cược.';auto=false;return}busy=true;balance-=bet;lastWin=0;document.querySelectorAll('.cell').forEach(x=>x.classList.remove('win'));$('status').textContent='🎰 Đang quay...';update();let ticks=0;const timer=setInterval(()=>{let a=Array.from({length:15},pick);paint(a);ticks++;if(ticks>=13){clearInterval(timer);const result=Array.from({length:15},pick);paint(result);const p=payout(result);lastWin=p.total;balance+=p.total;$('status').textContent=p.total?'✦ TRÚNG '+fmt(p.total)+' XU · '+p.lines+' HÀNG THẮNG ✦':'Chưa có hàng thắng — thử vận may lần nữa!';tone(p.total>0);busy=false;update();if(auto&&autoCount>0&&balance>=bet){autoCount--;setTimeout(spin,550)}else{auto=false;$('auto').textContent='AUTO';update()}}},90)}
-$('spin').onclick=spin;
-$('minus').onclick=()=>{bet=Math.max(5,bet-5);update()};
-$('plus').onclick=()=>{bet=Math.min(100,bet+5);update()};
-$('max').onclick=()=>{bet=100;update()};
-$('reset').onclick=()=>{if(busy)return;balance=1000;bet=10;lastWin=0;auto=false;autoCount=0;$('auto').textContent='AUTO';$('status').textContent='Đã nhận lại 1.000 xu ảo. Chúc may mắn!';makeGrid();update()};
-$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♪':'×';$('sound').style.opacity=soundOn?'1':'.5'};
-$('auto').onclick=()=>{if(busy)return;if(auto){auto=false;autoCount=0;$('auto').textContent='AUTO';return}auto=true;autoCount=10;$('auto').textContent='STOP';spin()};
-$('buy').onclick=()=>{if(busy)return;const cost=bet*20;if(balance<cost){$('status').textContent='Cần '+fmt(cost)+' xu để mở vòng bonus.';return}balance-=cost;const bonus=Math.floor(Math.random()*6)+1;const reward=bet*bonus*5;balance+=reward;lastWin=reward;$('status').textContent='🎁 BONUS! Nhận '+fmt(reward)+' xu ảo (x'+(bonus*5)+')';tone(true);update()};
-makeGrid();update();
+/* ================= CONFIG / PAYTABLE ================= */
+const CONFIG={
+ rows:5,cols:6,initialBalance:10000,initialBet:20,minBet:5,maxBet:500,betStep:5,
+ freeSpinsAward:10,freeTrigger:4,baseMultiplier:1,freeMultiplier:2,baseStep:1,freeStep:2,
+ maxCascades:20,spinDelay:650,tumbleDelay:430,
+ symbols:[
+  {id:'gold',glyph:'👑',name:'GOLD MASK',kind:'high',weight:8,pay:12},
+  {id:'red',glyph:'🎭',name:'RED MASK',kind:'high',weight:10,pay:10},
+  {id:'purple',glyph:'🗿',name:'PURPLE IDOL',kind:'high',weight:10,pay:8},
+  {id:'jade',glyph:'💚',name:'JADE IDOL',kind:'high',weight:12,pay:7},
+  {id:'A',glyph:'A',name:'AZTEC A',kind:'low',weight:16,pay:4},
+  {id:'K',glyph:'K',name:'AZTEC K',kind:'low',weight:17,pay:4},
+  {id:'Q',glyph:'Q',name:'AZTEC Q',kind:'low',weight:18,pay:3},
+  {id:'J',glyph:'J',name:'AZTEC J',kind:'low',weight:19,pay:3},
+  {id:'10',glyph:'10',name:'AZTEC 10',kind:'low',weight:20,pay:2},
+  {id:'wild',glyph:'🐉',name:'WILD DRAGON',kind:'wild',weight:3,pay:0},
+  {id:'scatter',glyph:'🔺',name:'SCATTER',kind:'scatter',weight:2,pay:0}
+ ]
+};
+const PAYTABLE={3:1,4:2,5:5,6:12};
+/* ================= GRID ENGINE ================= */
+class GridEngine{
+ constructor(){this.grid=[];this.top=[]}
+ weightedPick(){const total=CONFIG.symbols.reduce((s,x)=>s+x.weight,0);let n=Math.random()*total;for(const s of CONFIG.symbols){n-=s.weight;if(n<=0)return this.makeCell(s.id)}return this.makeCell('A')}
+ makeCell(id,frame=''){return {id,frame,uid:Math.random().toString(36).slice(2)}}
+ randomCell(col){let c=this.makeCell(this.weightedPick().id);if(col>=1&&col<=4&&Math.random()<.095)c.frame='silver';return c}
+ create(){this.grid=Array.from({length:CONFIG.cols},(_,c)=>Array.from({length:CONFIG.rows},()=>this.randomCell(c)));this.top=Array.from({length:4},()=>this.makeCell(this.weightedPick().id));return this.grid}
+ symbol(id){return CONFIG.symbols.find(s=>s.id===id)}
+ ways(){
+  const wins=[];const ids=CONFIG.symbols.filter(s=>s.kind!=='wild'&&s.kind!=='scatter').map(s=>s.id);
+  for(const id of ids){let cells=[],ways=1,count=0;
+   for(let c=0;c<CONFIG.cols;c++){const matches=[];for(let r=0;r<CONFIG.rows;r++){const x=this.grid[c][r];if(x.id===id||x.id==='wild')matches.push({c,r,cell:x})}
+    if(!matches.length)break;count++;ways*=matches.length;cells.push(...matches)}
+   if(count>=3)wins.push({id,count,ways,cells,pay:this.symbol(id).pay});
+  }
+  return wins;
+ }
+ winningCells(wins){const set=new Set();wins.forEach(w=>w.cells.forEach(p=>set.add(p.c+','+p.r)));return set}
+ tumble(wins){
+  const remove=this.winningCells(wins);
+  for(let c=0;c<CONFIG.cols;c++){
+   const survivors=this.grid[c].filter((_,r)=>!remove.has(c+','+r));
+   const missing=CONFIG.rows-survivors.length;
+   const fresh=Array.from({length:missing},()=>this.randomCell(c));
+   this.grid[c]=[...fresh,...survivors];
+  }
+ }
+ upgradeFrames(wins){
+  const used=this.winningCells(wins);
+  for(const key of used){const [c,r]=key.split(',').map(Number),cell=this.grid[c][r];if(!cell||!cell.frame)continue;
+   if(cell.frame==='silver'){cell.id=CONFIG.symbols.filter(s=>s.kind==='high'||s.kind==='low')[Math.floor(Math.random()*9)].id;cell.frame='gold'}
+   else if(cell.frame==='gold'){cell.id='wild';cell.frame=''}
+  }
+ }
+ countScatters(){return this.grid.flat().filter(x=>x.id==='scatter').length}
+}
+/* ================= UI / ANIMATION ================= */
+const engine=new GridEngine(),$=id=>document.getElementById(id);
+let balance=CONFIG.initialBalance,bet=CONFIG.initialBet,win=0,mult=1,freeSpins=0,freeMode=false,busy=false,auto=false,turbo=false,soundOn=true,freeMultCarry=CONFIG.freeMultiplier;
+let audioCtx=null,topTimer=null;
+function fmt(n){return Math.floor(n).toLocaleString('vi-VN')}
+function audio(type){
+ if(!soundOn)return;
+ try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const ctx=audioCtx,now=ctx.currentTime;
+  const notes=type==='free'?[90,130,180,240]:type==='win'?[520,760,980]:type==='spin'?[110,85,65]:[180,120];
+  notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type==='free'?'triangle':'sine';o.frequency.setValueAtTime(hz,now+i*.075);g.gain.setValueAtTime(.0001,now+i*.075);g.gain.exponentialRampToValueAtTime(.11,now+i*.075+.015);g.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.18);o.connect(g);g.connect(ctx.destination);o.start(now+i*.075);o.stop(now+i*.075+.2)});
+ }catch(e){}
+}
+function cellHTML(cell){const s=engine.symbol(cell.id);return '<span class="glyph">'+s.glyph+'</span><span class="name">'+s.name+'</span>'}
+function render(){
+ $('reels').innerHTML=engine.grid.map((col,c)=>'<div class="reel-col">'+col.map((cell,r)=>'<div class="symbol '+engine.symbol(cell.id).kind+' '+(cell.frame==='silver'?'frame-silver':cell.frame==='gold'?'frame-gold':'')+'" data-c="'+c+'" data-r="'+r+'">'+cellHTML(cell)+'</div>').join('')+'</div>').join('');
+ $('topTrack').innerHTML=engine.top.map(cell=>'<div class="top-cell">'+engine.symbol(cell.id).glyph+'</div>').join('');
+ $('balance').textContent=fmt(balance);$('bet').textContent=fmt(bet);$('betText').textContent=fmt(bet)+' xu';$('win').textContent=fmt(win);
+ $('mult').textContent='×'+mult;$('modeLabel').textContent=freeMode?'FREE SPINS MULTIPLIER':'HỆ SỐ NHÂN';$('modeLabel').className=freeMode?'free-label':'';
+ $('freeLabel').textContent=freeMode?'FREE '+freeSpins+' LEFT':'';
+ $('spinBtn').disabled=busy||(!freeMode&&balance<bet);$('betDown').disabled=busy||freeMode;$('betUp').disabled=busy||freeMode;
+ $('autoBtn').textContent=auto?'STOP':'AUTO';$('turboBtn').textContent=turbo?'TURBO ON':'TURBO OFF';
+}
+function delay(ms){return new Promise(resolve=>setTimeout(resolve,turbo?Math.min(80,ms*.2):ms))}
+function particleBurst(x,y,count=22){
+ const canvas=$('fx'),ctx=canvas.getContext('2d');canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ const parts=Array.from({length:count},()=>({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.8)*8,life:35+Math.random()*25,size:2+Math.random()*4}));
+ function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);let alive=false;for(const p of parts){if(p.life<=0)continue;alive=true;p.x+=p.vx;p.y+=p.vy;p.vy+=.13;p.life--;ctx.globalAlpha=Math.max(0,p.life/55);ctx.fillStyle=Math.random()>.35?'#ffd45c':'#fff2ad';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(alive)requestAnimationFrame(frame);else ctx.clearRect(0,0,canvas.width,canvas.height)}
+ requestAnimationFrame(frame);
+}
+function burstWinners(){
+ document.querySelectorAll('.symbol.winner').forEach(el=>{const r=el.getBoundingClientRect();particleBurst(r.left+r.width/2,r.top+r.height/2,12)});
+}
+function topScroll(){
+ const track=$('topTrack');track.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(0)'}],{duration:320,easing:'ease-in-out'});
+ engine.top.push(engine.top.shift());renderTop();
+}
+function renderTop(){$('topTrack').innerHTML=engine.top.map(cell=>'<div class="top-cell">'+engine.symbol(cell.id).glyph+'</div>').join('')}
+function showBigWin(amount){
+ const ratio=amount/Math.max(1,bet);if(ratio<15)return;
+ const title=ratio>=100?'SUPER MEGA WIN!':ratio>=40?'MEGA WIN!':'BIG WIN!';
+ $('modalTitle').textContent=title;$('modalText').textContent='Kho báu Aztec đã chọn bạn!';$('modalAmount').textContent='0';
+ $('modal').classList.add('show');let start=0,duration=1300,begin=performance.now();
+ function count(t){let p=Math.min(1,(t-begin)/duration);$('modalAmount').textContent=fmt(Math.floor(amount*p))+' xu';if(p<1)requestAnimationFrame(count);else coinRain()}
+ requestAnimationFrame(count);
+}
+function coinRain(){for(let i=0;i<45;i++){const x=Math.random()*innerWidth,y=-20-Math.random()*innerHeight*.5;setTimeout(()=>particleBurst(x,y,5),i*22)}}
+function showNotice(t){$('notice').textContent=t}
+async function resolveCascades(){
+ let cascade=0,spinWin=0;
+ while(cascade<CONFIG.maxCascades){
+  const wins=engine.ways();if(!wins.length)break;
+  cascade++;const multiplier=mult;const raw=wins.reduce((s,w)=>s+w.ways*w.pay*bet/100,0);const payout=raw*multiplier;
+  spinWin+=payout;win+=payout;balance+=payout;
+  showNotice('✦ '+wins.length+' KẾT HỢP · '+wins.reduce((s,w)=>s+w.ways,0)+' WAYS · ×'+multiplier+' · +'+fmt(payout)+' ✦');audio('win');
+  const used=engine.winningCells(wins);
+  document.querySelectorAll('.symbol').forEach(el=>{const k=el.dataset.c+','+el.dataset.r;if(used.has(k))el.classList.add('winner')});
+  burstWinners();await delay(CONFIG.tumbleDelay);
+  // Keep special framed winners, then clear the other winning symbols.
+  const oldGrid=engine.grid.map(col=>col.map(x=>({...x})));
+  engine.upgradeFrames(wins);
+  const keep=new Map();for(const k of used){const [c,r]=k.split(',').map(Number);const old=oldGrid[c][r];if(old.frame)keep.set(k,engine.grid[c][r])}
+  engine.tumble(wins);
+  // Silver/gold framed winners are retained and re-enter as upgraded cells in a random empty landing slot.
+  for(const [k,cell] of keep){const c=Number(k.split(',')[0]);const target=engine.grid[c].findIndex(x=>x.id==='scatter'&&x.frame==='__reserved');if(target>=0)engine.grid[c][target]=cell;else engine.grid[c][0]=cell}
+  mult+=freeMode?CONFIG.freeStep:CONFIG.baseStep;render();await delay(CONFIG.spinDelay);
+ }
+ return spinWin;
+}
+async function play(){
+ if(busy)return;if(!freeMode&&balance<bet){showNotice('Không đủ xu để quay. Hãy giảm cược.');return}
+ busy=true;win=0;if(!freeMode){balance-=bet;mult=CONFIG.baseMultiplier}else{freeSpins--;mult=freeMultCarry}
+ showNotice('Đền thờ đang rung chuyển...');audio('spin');render();
+ // Refill a fresh board each paid/free spin.
+ engine.create();render();await delay(turbo?100:CONFIG.spinDelay);
+ // Scatter trigger is checked on the initial spin layout.
+ if(engine.countScatters()>=CONFIG.freeTrigger&&!freeMode){freeMode=true;freeSpins=CONFIG.freeSpinsAward;mult=CONFIG.freeMultiplier;freeMultCarry=mult;audio('free');showNotice('🔺 4 SCATTER! KÍCH HOẠT 10 FREE SPINS!');render();await delay(900)}
+ const gained=await resolveCascades();
+ if(freeMode){freeMultCarry=mult;if(freeSpins<=0){freeMode=false;mult=CONFIG.baseMultiplier;showNotice('HẾT FREE SPINS · TỔNG THẮNG '+fmt(win)+' XU');freeMultCarry=CONFIG.freeMultiplier}}
+ else mult=CONFIG.baseMultiplier;
+ busy=false;render();if(gained>=bet*15)showBigWin(gained);
+ if(auto&&(!freeMode||freeSpins>0)&&balance>=bet){await delay(500);play()}else if(auto&&!freeMode){auto=false;render()}
+}
+function init(){engine.create();render()}
+$('spinBtn').addEventListener('click',play);
+$('betDown').onclick=()=>{bet=Math.max(CONFIG.minBet,bet-CONFIG.betStep);render()};
+$('betUp').onclick=()=>{bet=Math.min(CONFIG.maxBet,bet+CONFIG.betStep);render()};
+$('autoBtn').onclick=()=>{auto=!auto;render();if(auto&&!busy)play()};
+$('turboBtn').onclick=()=>{turbo=!turbo;render()};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ SOUND':'♪ MUTED'};
+$('helpBtn').onclick=()=>{showNotice('PAYTABLE: A/K/Q/J/10 x2–4 · MẶT NẠ x7–12 · WILD thay thế · 4 SCATTER = 10 FREE SPINS')};
+$('modalClose').onclick=()=>$('modal').classList.remove('show');
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)auto=false});
+init();
 </script></body></html>
