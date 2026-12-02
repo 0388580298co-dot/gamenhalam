@@ -179,10 +179,11 @@ async function resolveCascades(){
   // Keep special framed winners, then clear the other winning symbols.
   const oldGrid=engine.grid.map(col=>col.map(x=>({...x})));
   engine.upgradeFrames(wins);
-  const keep=new Map();for(const k of used){const [c,r]=k.split(',').map(Number);const old=oldGrid[c][r];if(old.frame)keep.set(k,engine.grid[c][r])}
+  const keepByCol=Array.from({length:CONFIG.cols},()=>[]);
+  for(const k of used){const [c,r]=k.split(',').map(Number);if(oldGrid[c][r].frame)keepByCol[c].push(engine.grid[c][r])}
   engine.tumble(wins);
-  // Silver/gold framed winners are retained and re-enter as upgraded cells in a random empty landing slot.
-  for(const [k,cell] of keep){const c=Number(k.split(',')[0]);const target=engine.grid[c].findIndex(x=>x.id==='scatter'&&x.frame==='__reserved');if(target>=0)engine.grid[c][target]=cell;else engine.grid[c][0]=cell}
+  // Framed winning symbols upgrade and remain in the reel instead of being removed.
+  for(let c=0;c<CONFIG.cols;c++){const keep=keepByCol[c];if(keep.length)engine.grid[c].splice(0,keep.length,...keep)}
   mult+=freeMode?CONFIG.freeStep:CONFIG.baseStep;render();await delay(CONFIG.spinDelay);
  }
  return spinWin;
@@ -201,7 +202,7 @@ async function play(){
  busy=false;render();if(gained>=bet*15)showBigWin(gained);
  if(auto&&(!freeMode||freeSpins>0)&&balance>=bet){await delay(500);play()}else if(auto&&!freeMode){auto=false;render()}
 }
-function init(){engine.create();render()}
+function init(){engine.create();render();topTimer=setInterval(topScroll,1450)}
 $('spinBtn').addEventListener('click',play);
 $('betDown').onclick=()=>{bet=Math.max(CONFIG.minBet,bet-CONFIG.betStep);render()};
 $('betUp').onclick=()=>{bet=Math.min(CONFIG.maxBet,bet+CONFIG.betStep);render()};
